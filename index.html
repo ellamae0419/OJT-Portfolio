@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ella Mae Lacsina Niervo | OJT Portfolio</title>
+    <!-- Tailwind CSS -->
+   <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162436',
+                            900: '#0F1B2B',
+                            950: '#0A121D',
+                        },
+                        tealsoft: {
+                            50: '#F0F9FA',
+                            100: '#D8F0F3',
+                            400: '#49B6C1',
+                            500: '#2E98A4',
+                            600: '#227A85',
+                            700: '#1E616A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .modal-panel {
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tealsoft-100 selection:text-navy-900 overflow-x-hidden">
+
+    <!-- 1. Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-tealsoft-600 transition-colors">
+                        EN
+                    </span>
+                    <span class="font-bold text-navy-900 tracking-tight text-base sm:text-lg">
+                        Ella Mae Niervo
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">About</a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Projects</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Skills</a>
+                    <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Education</a>
+                    <a href="#certifications" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Certifications</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white hover:bg-tealsoft-600 shadow-sm transition-colors">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-tealsoft-500">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">About</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Projects</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Skills</a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Education</a>
+            <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Certifications</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white text-center mt-2">Contact</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. Hero / Profile Section -->
+        <section class="relative overflow-hidden bg-navy-900 text-white">
+            <!-- Decorative subtle background accents -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tealsoft-500 blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-tealsoft-600 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-14 fade-in-up">
+                    <!-- Text Content -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <!-- Languages & OJT Hours Badges -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealsoft-500/20 border border-tealsoft-400/50 text-tealsoft-100 text-xs sm:text-sm font-semibold shadow-sm">
+                                <svg class="w-4 h-4 text-tealsoft-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>500 Hours OJT Required</span>
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-tealsoft-100 text-xs sm:text-sm font-medium">
+                                <svg class="w-4 h-4 text-tealsoft-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                                </svg>
+                                <span>Tagalog (Native) &bull; English (Intermediate)</span>
+                            </div>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                            Ella Mae Lacsina Niervo
+                        </h1>
+                        <p class="mt-3 text-lg sm:text-xl text-tealsoft-100 font-medium">
+                            4th-Year BS Information Technology Student
+                        </p>
+                        <p class="mt-2 text-sm sm:text-base font-semibold text-tealsoft-400 tracking-wide">
+                            Seeking: IT Support Intern / Front-End Developer Intern
+                        </p>
+
+                        <!-- Contact Chips -->
+                        <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm">
+                            <a href="mailto:ellamaeniervo19@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-white/15 text-slate-100 hover:border-tealsoft-400 hover:text-white transition-colors">
+                                <svg class="w-4 h-4 text-tealsoft-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span class="break-all">ellamaeniervo19@gmail.com</span>
+                            </a>
+                            <a href="tel:09273541434" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-white/15 text-slate-100 hover:border-tealsoft-400 hover:text-white transition-colors">
+                                <svg class="w-4 h-4 text-tealsoft-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                                <span>0927-354-1434</span>
+                            </a>
+                            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-white/15 text-slate-200">
+                                <svg class="w-4 h-4 text-tealsoft-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Pio Cruzcosa, Calumpit, Bulacan</span>
+                            </span>
+                        </div>
+
+                        <!-- Primary CTA Buttons -->
+                        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <a href="#projects" class="px-6 py-3 rounded-xl bg-tealsoft-500 hover:bg-tealsoft-400 text-navy-950 font-semibold text-sm sm:text-base shadow-lg shadow-tealsoft-900/30 transition-all hover:-translate-y-0.5">
+                                View Work Samples
+                            </a>
+                            <a href="#contact" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Circular Profile Avatar -->
+                    <div class="shrink-0">
+                        <div class="group relative w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full p-2 bg-gradient-to-br from-tealsoft-400 via-tealsoft-600 to-navy-800 shadow-2xl transition-all duration-300 hover:scale-[1.02] hover:ring-4 hover:ring-tealsoft-400/50">
+                            <div class="w-full h-full rounded-full bg-navy-800 flex items-center justify-center border-4 border-navy-900 overflow-hidden relative shadow-inner">
+                                <img
+                                    src="../311275801_2053461054854824_3782154261020804808_n.jpg"
+                                    alt="Ella Mae Lacsina Niervo"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                    onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = '311275801_2053461054854824_3782154261020804808_n.jpg'; } else if (this.dataset.triedAlt === '1') { this.dataset.triedAlt = '2'; this.src = 'profile.jpg'; } else if (this.dataset.triedAlt === '2') { this.dataset.triedAlt = '3'; this.src = 'Pi7_Passport_Photo (7).jpeg'; } else { this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); }"
+                                />
+                                <div class="hidden w-full h-full flex flex-col items-center justify-center">
+                                    <span class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white">EN</span>
+                                    <span class="mt-1 text-xs uppercase tracking-widest text-tealsoft-100/90 font-medium">BSIT • 2027</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About / OJT Career Objective Section -->
+        <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-2">
+                        About &amp; Career Objective
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+                        Professional Profile
+                    </h2>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-tealsoft-500"></div>
+                    <p class="text-base sm:text-lg leading-relaxed text-slate-700 font-normal">
+                        “I am a 4th-year Bachelor of Science in Information Technology student seeking a 500-hour On-the-Job Training (OJT) opportunity as an <strong class="text-navy-900">IT Support Intern</strong> or <strong class="text-navy-900">Front-End Developer Intern</strong> where I can apply my skills in basic computer troubleshooting, HTML, CSS, and JavaScript while gaining practical experience and learning from experienced professionals. I am eager to contribute to the organization, hardworking, responsible, and willing to take on new challenges.”
+                    </p>
+                    <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-tealsoft-50 border border-tealsoft-100 text-tealsoft-700 text-xs sm:text-sm font-semibold">
+                            <svg class="w-4 h-4 text-tealsoft-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Required Training Duration: <strong>500 Hours OJT</strong></span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs sm:text-sm font-semibold">
+                            <span>IT Support Intern &bull; Front-End Developer Intern</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs sm:text-sm font-medium">
+                            <span>BS Information Technology &bull; 4th Year</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects & Work Samples Section -->
+        <section id="projects" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Work Samples
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+                        Featured Projects
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+                        Academic and capstone projects demonstrating IoT automation, app development, and data management.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Hydrolift Card -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-tealsoft-700">Capstone Project</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">IoT &bull; ESP32</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 leading-snug">
+                            HYDROLIFT: Automated Elevation for Flood Detection
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed flex-1">
+                            Created a smart flood monitoring solution that detects increasing water levels and notifies users of possible flooding. Built an automated lifting mechanism using ESP32 and linear actuators to help protect household belongings from floodwater.
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">ESP32</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Linear Actuators</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Flood Monitoring</span>
+                        </div>
+                        <button type="button" onclick="openModal('hydrolift')" class="mt-6 w-full py-2.5 rounded-xl bg-navy-900 hover:bg-tealsoft-600 text-white text-sm font-semibold transition-colors">
+                            View Project Details
+                        </button>
+                    </article>
+
+                    <!-- Baobao Card -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-tealsoft-700">Group Academic Project</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">Flutter &bull; Analytics</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 leading-snug">
+                            Baobao: Flutter-Based Game
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed flex-1">
+                            A Flutter-based game that stores player data such as scores, levels, and game results, organizing it into records that can be tracked and reviewed. Includes an analytics section with KPI cards, charts, and a records view calculated from the game's data.
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Flutter</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Data Management</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">KPI Cards &amp; Charts</span>
+                        </div>
+                        <button type="button" onclick="openModal('baobao')" class="mt-6 w-full py-2.5 rounded-xl bg-navy-900 hover:bg-tealsoft-600 text-white text-sm font-semibold transition-colors">
+                            View Project Details
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Skills & Competencies Section -->
+        <section id="skills" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Core Competencies
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+                        Skills &amp; Competencies
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+                        Actual technical and workplace skills aligned with <strong class="text-navy-900">IT Support Intern</strong> and <strong class="text-navy-900">Front-End Developer Intern</strong> roles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Front-End Development -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-navy-900 text-tealsoft-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900 mb-3">Front-End Development</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>HTML and CSS</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Basic JavaScript</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>JavaScript Fundamentals</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- IT Support & Core Computing -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-tealsoft-600 text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900 mb-3">IT Support &amp; Core Computing</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Basic Computer Troubleshooting</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Basic Programming</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Microsoft Office Suite (Word &amp; Excel certifications)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-navy-900 text-tealsoft-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900 mb-3">Soft Skills</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Willing to learn new technologies</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Adaptable to different work environments</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Able to work independently and with a team</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 shrink-0"></span>
+                                <span>Hardworking and responsible</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Education Section -->
+        <section id="education" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Academic Background
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+                        Education
+                    </h2>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-tealsoft-400 flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-navy-900">
+                            Bachelor of Science in Information Technology
+                        </h3>
+                        <p class="mt-1 text-slate-700 font-medium">
+                            Dr. Yanga's Colleges, Inc. &mdash; Bulacan, Philippines
+                        </p>
+                        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealsoft-50 border border-tealsoft-100 text-tealsoft-700 text-xs font-semibold">
+                            <span>2023 &ndash; PRESENT (Expected Graduation: 2027)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Certifications, Licenses & Courses Section -->
+        <section id="certifications" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Continuous Learning
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+                        Certifications, Licenses &amp; Courses
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Badge 1 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealsoft-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                International Research Conference on Information Technology Education (IRCITE) 2026
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">Conference &bull; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge 2 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealsoft-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                FlutterFlow Fundamentals Workshop 2025
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">Workshop &bull; 2025</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge 3 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealsoft-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                The First ICT Congress: A Common Leap Towards Excellence (April 2023)
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">Congress &bull; April 2023</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge 4 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-tealsoft-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                Microsoft Office Specialist: Word Associate (Office 2019)
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">MOS Certification</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge 5 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-tealsoft-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                Microsoft Office Specialist: Excel (Office 2019)
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">MOS Certification</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge 6 -->
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-tealsoft-400 p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-tealsoft-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-navy-900 leading-snug">
+                                Microsoft Office Specialist: Microsoft Excel (Office 2016)
+                            </h3>
+                            <p class="mt-1 text-xs font-medium text-tealsoft-700">MOS Certification</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact & References Section -->
+        <section id="contact" class="py-16 sm:py-20 bg-navy-900 text-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-tealsoft-400 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Get In Touch
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Contact &amp; References
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-300">
+                        Open for On-the-Job Training (OJT) opportunities and IT internship interviews.
+                    </p>
+                    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tealsoft-500/20 border border-tealsoft-400/50 text-tealsoft-100 text-xs sm:text-sm font-semibold">
+                        <svg class="w-4 h-4 text-tealsoft-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Open for IT Support Intern &amp; Front-End Developer Intern Roles &bull; 500 Hours OJT Required</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Email Card with Copy Button -->
+                    <div class="bg-navy-800 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-tealsoft-500/20 text-tealsoft-400 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Email</p>
+                            <a href="mailto:ellamaeniervo19@gmail.com" class="mt-1 block text-sm font-medium text-white hover:text-tealsoft-400 break-all transition-colors">
+                                ellamaeniervo19@gmail.com
+                            </a>
+                        </div>
+                        <button type="button" id="copy-email-btn" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-tealsoft-600 text-white text-xs font-semibold transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span id="copy-email-text">Copy Email</span>
+                        </button>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="bg-navy-800 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-tealsoft-500/20 text-tealsoft-400 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Phone</p>
+                            <a href="tel:09273541434" class="mt-1 block text-sm font-medium text-white hover:text-tealsoft-400 transition-colors">
+                                0927-354-1434
+                            </a>
+                        </div>
+                        <a href="tel:09273541434" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-tealsoft-600 text-white text-xs font-semibold transition-colors">
+                            Call Number
+                        </a>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="bg-navy-800 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-tealsoft-500/20 text-tealsoft-400 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Location</p>
+                            <p class="mt-1 text-sm font-medium text-white">
+                                Pio Cruzcosa, Calumpit, Bulacan
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/10 text-xs text-tealsoft-100">
+                            References available upon request.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/10 text-slate-400 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm">
+            © 2026 Ella Mae Lacsina Niervo. Built for OJT Portfolio Submission.
+        </div>
+    </footer>
+
+    <!-- Interactive Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop -->
+        <div class="modal-backdrop fixed inset-0 bg-navy-950/75 backdrop-blur-sm" onclick="closeModal()"></div>
+
+        <!-- Modal Panel -->
+        <div class="modal-panel relative z-10 bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+                <div>
+                    <span id="modal-subtitle" class="text-xs font-semibold uppercase tracking-wider text-tealsoft-700"></span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-navy-900 mt-1"></h3>
+                </div>
+                <button type="button" onclick="closeModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modal-body" class="mt-5 space-y-5 text-sm sm:text-base text-slate-700">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-tealsoft-600 text-white text-sm font-semibold transition-colors">
+                    Close Preview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Mobile Menu, Modals, and Copy-to-Clipboard -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Copy Email to Clipboard using execCommand fallback
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailText = document.getElementById('copy-email-text');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'ellamaeniervo19@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                copyEmailText.textContent = 'Email Copied!';
+                copyEmailBtn.classList.add('bg-tealsoft-600');
+                setTimeout(() => {
+                    copyEmailText.textContent = 'Copy Email';
+                    copyEmailBtn.classList.remove('bg-tealsoft-600');
+                }, 2000);
+            } catch (err) {
+                copyEmailText.textContent = 'Copy Failed';
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        });
+
+        // Project Detail Modal Data
+        const projectDetails = {
+            hydrolift: {
+                subtitle: 'Capstone Project • IoT & Automation',
+                title: 'HYDROLIFT: Automated Elevation for Flood Detection',
+                html: `
+                    <p class="leading-relaxed">
+                        Created a smart flood monitoring solution that detects increasing water levels and notifies users of possible flooding. Built an automated lifting mechanism using ESP32 and linear actuators to help protect household belongings from floodwater.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <h4 class="text-sm font-bold text-navy-900 mb-2">Key System Flow</h4>
+                        <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+                            <li><strong>Water-Level Detection:</strong> Sensors continuously monitor rising water levels.</li>
+                            <li><strong>ESP32 Processing:</strong> The microcontroller evaluates sensor readings against flood thresholds.</li>
+                            <li><strong>Alert Notification:</strong> Notifies users of possible flooding so they can respond promptly.</li>
+                            <li><strong>Automated Elevation:</strong> Activates linear actuators to lift and protect household belongings.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-navy-900 mb-2">Technologies &amp; Focus Areas</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">IoT</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">ESP32</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Linear Actuators</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Flood Monitoring</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Hardware &amp; Automation</span>
+                        </div>
+                    </div>
+                `
+            },
+            baobao: {
+                subtitle: 'Group Academic Project • Flutter-Based Game',
+                title: 'Baobao',
+                html: `
+                    <p class="leading-relaxed">
+                        Developed Baobao, a Flutter-based game that stores player data such as scores, levels, and game results, and organizes it into records that can be tracked and reviewed. Contributed to game development and data management, including features for saving and retrieving game records, and built an analytics section with KPI cards, charts, and a records view calculated from the game's data.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <h4 class="text-sm font-bold text-navy-900 mb-2">Key Contributions &amp; Features</h4>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+                            <li><strong>Game Development:</strong> Contributed to building core Flutter-based game functionality.</li>
+                            <li><strong>Data Management:</strong> Implemented features for saving and retrieving scores, levels, and game results.</li>
+                            <li><strong>Analytics Section:</strong> Built KPI cards, charts, and a records view calculated directly from game data.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-navy-900 mb-2">Technologies &amp; Focus Areas</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Flutter</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Mobile Game</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Data Management</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">Analytics</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-tealsoft-50 text-tealsoft-700 text-xs font-semibold">KPI Cards &amp; Charts</span>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(projectKey) {
+            const data = projectDetails[projectKey];
+            if (!data) return;
+            modalSubtitle.textContent = data.subtitle;
+            modalTitle.textContent = data.title;
+            modalBody.innerHTML = data.html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
